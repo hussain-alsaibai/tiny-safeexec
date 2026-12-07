@@ -3,9 +3,15 @@
 >
 > The library code is byte-identical (`tiny_sandbox.py`, 681 lines) and the test
 > suite is the same file, `tests/test_tiny_sandbox.py`. This repo is not a
-> distinct library and does not declare its own PyPI package name — both
-> repos declare `name = "tiny-sandbox"` in `pyproject.toml`, so only one of
-> them can ever be published.
+> distinct library, and it is **excluded from the ecosystem index** so it
+> is not counted twice.
+>
+> It does declare its own package name — `name = "tiny-safeexec"` in
+> `pyproject.toml` — so the two repos no longer collide on PyPI.
+> **Neither name is on PyPI**: `https://pypi.org/pypi/tiny-safeexec/json` and
+> `https://pypi.org/pypi/tiny-sandbox/json` both return **404** (checked
+> 2026-12-07). `tests/test_repo_identity.py` fails if this repo ever claims
+> the `tiny-sandbox` name again, or if the README stops saying it is a copy.
 >
 > Use [`tiny-sandbox`](https://github.com/hussain-alsaibai/tiny-sandbox).
 > It is the original, it carries the release workflow, and it is the one in
